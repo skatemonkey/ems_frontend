@@ -5,6 +5,7 @@ import StaffPage from "../pages/StaffPage.vue";
 import StaffFormPage from "../pages/StaffFormPage.vue";
 import ShiftTypePage from "../pages/ShiftTypePage.vue";
 import ShiftTypeFormPage from "../pages/ShiftTypeFormPage.vue";
+import ShiftPage from "@/pages/ShiftPage.vue";
 
 const routes = [
     { path: "/", component: DashboardPage },
@@ -16,7 +17,7 @@ const routes = [
     { path: "/shift-types/new", component: ShiftTypeFormPage },
     { path: "/shift-types/:id/edit", component: ShiftTypeFormPage },
 
-    // { path: "/shift", component: ShiftPage },
+    { path: "/shift", component: ShiftPage },
 ];
 
 
