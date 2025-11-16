@@ -2,7 +2,7 @@ import api from "./axios";
 
 // get all shifts for a week
 export function getShiftsByWeek(startDate, endDate) {
-    return api.get("/shifts", {
+    return api.get("/shifts/week", {
         params: { start_date: startDate, end_date: endDate }
     });
 }

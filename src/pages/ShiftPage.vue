@@ -4,14 +4,14 @@
 
     <!-- week selector -->
     <div class="week-header">
-      <button class="no-pdf" @click="goPrevWeek">Prev week</button>
+      <button class="no-pdf" @click="prev">Prev week</button>
 
       <div class="week-label">
         Week of {{ formatDate(weekStart) }} - {{ formatDate(weekEnd) }}
       </div>
 
       <button class="no-pdf" @click="exportWeekPdf">Export PDF</button>
-      <button class="no-pdf" @click="goNextWeek">Next week</button>
+      <button class="no-pdf" @click="next">Next week</button>
     </div>
 
     <!-- table -->
@@ -101,6 +101,7 @@ import ShiftManageModal from "../components/ShiftManageModal.vue";
 import { getShiftTypeList } from "../api/shiftTypeApi";
 import { getStaffList } from "../api/staffApi";
 import { getShiftsByWeek, addShift, deleteShift } from "../api/shiftApi";
+import { getWeekStart, goPrevWeek, goNextWeek, formatDate } from '@/utils/utils.js';
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 
@@ -215,16 +216,12 @@ async function handleRemoveShiftRow(shiftRowId) {
 }
 
 // week navigation
-function goPrevWeek() {
-  const d = new Date(weekStart.value);
-  d.setDate(d.getDate() - 7);
-  weekStart.value = getWeekStart(d);
+function prev() {
+  goPrevWeek(weekStart);
 }
 
-function goNextWeek() {
-  const d = new Date(weekStart.value);
-  d.setDate(d.getDate() + 7);
-  weekStart.value = getWeekStart(d);
+function next() {
+  goNextWeek(weekStart);
 }
 
 async function exportWeekPdf() {
@@ -252,22 +249,6 @@ async function exportWeekPdf() {
 }
 
 
-
-
-// helpers
-function getWeekStart(date) {
-  const d = new Date(date);
-  const day = d.getDay();              // 0 Sun, 1 Mon, ...
-  const diffToMonday = (day + 6) % 7;  // Monday = 0
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() - diffToMonday);
-  return d;
-}
-
-function formatDate(date) {
-  const d = new Date(date);
-  return d.toISOString().slice(0, 10);
-}
 
 function formatDayName(date) {
   const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
