@@ -1,17 +1,17 @@
 <template>
   <div class="shift-page" ref="tableRef">
-    <h1>Weekly Shift Schedule</h1>
+    <h1>每周排班表</h1>
 
     <!-- week selector -->
     <div class="week-header">
-      <button class="no-pdf" @click="prev">Prev week</button>
+      <button class="no-pdf" @click="prev">上一周</button>
 
       <div class="week-label">
-        Week of {{ formatDate(weekStart) }} - {{ formatDate(weekEnd) }}
+        周：{{ formatDate(weekStart) }} - {{ formatDate(weekEnd) }}
       </div>
 
-      <button class="no-pdf" @click="exportWeekPdf">Export PDF</button>
-      <button class="no-pdf" @click="next">Next week</button>
+      <button class="no-pdf" @click="exportWeekPdf">导出 PDF</button>
+      <button class="no-pdf" @click="next">下一周</button>
     </div>
 
     <!-- table -->
@@ -19,7 +19,7 @@
       <table class="shift-table">
         <thead>
         <tr>
-          <th>Day</th>
+          <th>日期</th>
           <th v-for="type in shiftTypes" :key="type.id">
             {{ type.name }}
           </th>

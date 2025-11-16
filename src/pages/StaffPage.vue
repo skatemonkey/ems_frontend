@@ -1,27 +1,27 @@
 <template>
   <div class="staff-page">
-    <h1>Staff Management</h1>
+    <h1>员工管理</h1>
 
     <div class="top-actions">
-      <button @click="goCreate">Add Staff</button>
+      <button @click="goCreate">新增员工</button>
     </div>
 
     <div class="staff-list">
-      <div v-if="loading">Loading...</div>
+      <div v-if="loading">载入中...</div>
       <div v-else-if="error" class="error">{{ error }}</div>
       <table v-else>
         <thead>
         <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Age</th>
-          <th>Role</th>
-          <th>Actions</th>
+          <th>编号</th>
+          <th>姓名</th>
+          <th>年龄</th>
+          <th>职位</th>
+          <th>操作</th>
         </tr>
         </thead>
         <tbody>
         <tr v-if="staff.length === 0">
-          <td colspan="5">No staff yet</td>
+          <td colspan="5">暂无员工数据</td>
         </tr>
         <tr v-for="s in staff" :key="s.id">
           <td>{{ s.id }}</td>
@@ -29,8 +29,8 @@
           <td>{{ s.age }}</td>
           <td>{{ s.role }}</td>
           <td>
-            <button @click="goEdit(s.id)">Edit</button>
-            <button @click="onDelete(s.id)">Delete</button>
+            <button @click="goEdit(s.id)">编辑</button>
+            <button @click="onDelete(s.id)">删除</button>
           </td>
         </tr>
         </tbody>

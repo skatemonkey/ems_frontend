@@ -1,23 +1,23 @@
 <template>
   <div class="shift-type-form-page">
-    <h1>{{ isEdit ? "Edit Shift Type" : "Add Shift Type" }}</h1>
+    <h1>{{ isEdit ? "编辑班次类型" : "新增班次类型" }}</h1>
 
     <form @submit.prevent="onSubmit" class="shift-type-form">
       <div class="form-row">
-        <label>Name</label>
+        <label>名称</label>
         <input v-model="form.name" required />
       </div>
 
       <div class="form-row">
-        <label>Description</label>
+        <label>描述</label>
         <textarea v-model="form.description" rows="3" />
       </div>
 
       <div class="form-actions">
         <button type="submit">
-          {{ isEdit ? "Update" : "Create" }}
+          {{ isEdit ? "更新" : "创建" }}
         </button>
-        <button type="button" @click="goBack">Cancel</button>
+        <button type="button" @click="goBack">取消</button>
       </div>
 
       <div v-if="error" class="error">{{ error }}</div>

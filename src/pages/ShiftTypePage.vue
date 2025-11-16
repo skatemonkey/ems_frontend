@@ -1,34 +1,34 @@
 <template>
   <div class="shift-type-page">
-    <h1>Shift Types</h1>
+    <h1>班次类型管理</h1>
 
     <div class="top-actions">
-      <button @click="goCreate">Add Shift Type</button>
+      <button @click="goCreate">新增班次类型</button>
     </div>
 
     <div class="shift-type-list">
-      <div v-if="loading">Loading...</div>
+      <div v-if="loading">载入中...</div>
       <div v-else-if="error" class="error">{{ error }}</div>
       <table v-else>
         <thead>
         <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Description</th>
-          <th>Actions</th>
+          <th>编号</th>
+          <th>名称</th>
+          <th>描述</th>
+          <th>操作</th>
         </tr>
         </thead>
         <tbody>
         <tr v-if="shiftTypes.length === 0">
-          <td colspan="4">No shift types yet</td>
+          <td colspan="4">暂未新增班次类型</td>
         </tr>
         <tr v-for="t in shiftTypes" :key="t.id">
           <td>{{ t.id }}</td>
           <td>{{ t.name }}</td>
           <td>{{ t.description }}</td>
           <td>
-            <button @click="goEdit(t.id)">Edit</button>
-            <button @click="onDelete(t.id)">Delete</button>
+            <button @click="goEdit(t.id)">编辑</button>
+            <button @click="onDelete(t.id)">删除</button>
           </td>
         </tr>
         </tbody>

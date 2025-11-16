@@ -4,30 +4,29 @@
 
     <!-- Week selector -->
     <div class="week-header">
-      <button @click="prev">Prev week</button>
+      <button @click="prev">上一周</button>
 
       <div class="week-label">
-        Week of {{ formatDate(weekStart) }} - {{ formatDate(weekEnd) }}
+        周：{{ formatDate(weekStart) }} - {{ formatDate(weekEnd) }}
       </div>
 
-      <button @click="next">Next week</button>
+      <button @click="next">下一周</button>
     </div>
 
     <!-- Top cards -->
     <div class="cards">
       <div class="card">
-        <div class="card-title">Total staff</div>
+        <div class="card-title">员工总数</div>
         <div class="card-value">{{ totalStaff }}</div>
       </div>
 
-
       <div class="card">
-        <div class="card-title">Total shifts this week</div>
+        <div class="card-title">本周总班次</div>
         <div class="card-value">{{ totalShiftsThisWeek }}</div>
       </div>
 
       <div class="card">
-        <div class="card-title">Average shifts per staff</div>
+        <div class="card-title">人均班次数（本周）</div>
         <div class="card-value">
           {{ averageShiftsPerStaff.toFixed(2) }}
         </div>
@@ -37,33 +36,33 @@
     <!-- Detail sections -->
     <div class="sections">
       <div class="section">
-        <h2>Most shifts this week</h2>
+        <h2>本周班次最多的员工</h2>
         <div v-if="mostBusyStaff.length === 0" class="empty">
-          No data
+          暂无数据
         </div>
         <ul v-else>
           <li v-for="s in mostBusyStaff" :key="s.id">
-            {{ s.name }} ({{ shiftsPerStaffMap[s.id] }} shifts)
+            {{ s.name }}（{{ shiftsPerStaffMap[s.id] }} 个班次）
           </li>
         </ul>
       </div>
 
       <div class="section">
-        <h2>Least shifts this week (but not zero)</h2>
+        <h2>本周班次最少但不为零的员工</h2>
         <div v-if="leastBusyStaff.length === 0" class="empty">
-          No data
+          暂无数据
         </div>
         <ul v-else>
           <li v-for="s in leastBusyStaff" :key="s.id">
-            {{ s.name }} ({{ shiftsPerStaffMap[s.id] }} shifts)
+            {{ s.name }}（{{ shiftsPerStaffMap[s.id] }} 个班次）
           </li>
         </ul>
       </div>
 
       <div class="section">
-        <h2>No shifts this week</h2>
+        <h2>本周没有排班的员工</h2>
         <div v-if="noShiftStaff.length === 0" class="empty">
-          Everyone has at least one shift
+          本周所有员工至少有一个班次
         </div>
         <ul v-else>
           <li v-for="s in noShiftStaff" :key="s.id">

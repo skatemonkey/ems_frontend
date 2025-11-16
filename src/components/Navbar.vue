@@ -3,10 +3,10 @@
     <div class="logo">EMS</div>
 
     <ul class="nav-links">
-      <li><router-link to="/">Dashboard</router-link></li>
-      <li><router-link to="/staff">Staff</router-link></li>
-      <li><router-link to="/shift-types">Shift Types</router-link></li>
-      <li><router-link to="/shift">Shift</router-link></li>
+      <li><router-link to="/">仪表板</router-link></li>
+      <li><router-link to="/staff">员工管理</router-link></li>
+      <li><router-link to="/shift-types">班次类型</router-link></li>
+      <li><router-link to="/shift">排班表</router-link></li>
     </ul>
   </nav>
 </template>
