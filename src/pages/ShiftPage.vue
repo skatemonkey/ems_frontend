@@ -1,16 +1,17 @@
 <template>
-  <div class="shift-page">
+  <div class="shift-page" ref="tableRef">
     <h1>Weekly Shift Schedule</h1>
 
     <!-- week selector -->
     <div class="week-header">
-      <button @click="goPrevWeek">Prev week</button>
+      <button class="no-pdf" @click="goPrevWeek">Prev week</button>
 
       <div class="week-label">
         Week of {{ formatDate(weekStart) }} - {{ formatDate(weekEnd) }}
       </div>
 
-      <button @click="goNextWeek">Next week</button>
+      <button class="no-pdf" @click="exportWeekPdf">Export PDF</button>
+      <button class="no-pdf" @click="goNextWeek">Next week</button>
     </div>
 
     <!-- table -->
@@ -95,11 +96,13 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from "vue";
+import { ref, computed, onMounted, watch, nextTick } from "vue";
 import ShiftManageModal from "../components/ShiftManageModal.vue";
 import { getShiftTypeList } from "../api/shiftTypeApi";
 import { getStaffList } from "../api/staffApi";
 import { getShiftsByWeek, addShift, deleteShift } from "../api/shiftApi";
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
 
 // data from backend
 const shiftTypes = ref([]);   // [{id, name, ...}]
@@ -110,6 +113,9 @@ const shifts = ref([]);       // [{id, staff_id, shift_type_id, date}]
 const weekStart = ref(getWeekStart(new Date()));
 const showModal = ref(false);
 const selectedCell = ref(null);   // {day: Date, shiftTypeId: number}
+
+// export pdf usage
+const tableRef = ref(null);
 
 // week computed values
 const weekEnd = computed(() => {
@@ -220,6 +226,33 @@ function goNextWeek() {
   d.setDate(d.getDate() + 7);
   weekStart.value = getWeekStart(d);
 }
+
+async function exportWeekPdf() {
+  const hideEls = document.querySelectorAll(".no-pdf, .edit-btn");
+  hideEls.forEach(el => (el.style.visibility = "hidden"));
+
+  await nextTick();
+
+  const element = tableRef.value;
+  const canvas = await html2canvas(element, { scale: 2 });
+  const imgData = canvas.toDataURL("image/png");
+
+  const pdf = new jsPDF("landscape", "mm", "a4");
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+
+  const imgWidth = pageWidth - 20;
+  const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+  pdf.addImage(imgData, "PNG", 10, 10, imgWidth, Math.min(imgHeight, pageHeight - 20));
+  pdf.save(`shifts_${formatDate(weekStart.value)}.pdf`);
+
+  // show edit buttons again
+  buttons.forEach(btn => btn.style.visibility = "visible");
+}
+
+
+
 
 // helpers
 function getWeekStart(date) {
