@@ -2,23 +2,23 @@
   <div v-if="visible" class="modal-backdrop">
     <div class="modal">
       <h2>
-        Manage shift
+        排班管理
         <span class="subtitle">
-          {{ shiftTypeName }} on {{ date }}
+          {{ date }} · {{ shiftTypeName }}
         </span>
       </h2>
 
       <!-- assigned staff -->
       <div class="section">
-        <h3>Assigned staff</h3>
+        <h3>已分配员工</h3>
         <div v-if="assigned.length === 0" class="empty">
-          No staff assigned
+          还没有分配员工
         </div>
         <ul v-else class="assigned-list">
           <li v-for="item in assigned" :key="item.id">
             {{ item.staff_name }}
             <button class="small danger" @click="onRemove(item.id)">
-              Remove
+              移除
             </button>
           </li>
         </ul>
@@ -26,10 +26,10 @@
 
       <!-- add staff -->
       <div class="section">
-        <h3>Add staff</h3>
+        <h3>添加员工</h3>
         <div class="add-row">
           <select v-model="selectedStaffId">
-            <option value="">Select staff</option>
+            <option value="">请选择员工</option>
             <option
                 v-for="s in availableStaff"
                 :key="s.id"
@@ -43,13 +43,13 @@
               :disabled="!selectedStaffId"
               @click="onAdd"
           >
-            Add
+            添加
           </button>
         </div>
       </div>
 
       <div class="actions">
-        <button @click="$emit('close')">Close</button>
+        <button @click="$emit('close')">关闭</button>
       </div>
     </div>
   </div>
