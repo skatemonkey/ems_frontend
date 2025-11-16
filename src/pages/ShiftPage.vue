@@ -248,7 +248,7 @@ async function exportWeekPdf() {
   pdf.save(`shifts_${formatDate(weekStart.value)}.pdf`);
 
   // show edit buttons again
-  buttons.forEach(btn => btn.style.visibility = "visible");
+  hideEls.forEach(btn => btn.style.visibility = "visible");
 }
 
 
